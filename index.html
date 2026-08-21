@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رستوران شب ناب | تجربه‌ای ناب از طعم ایرانی</title>
+    <meta name="description" content="رستوران شب ناب - تجربه‌ای بی‌نظیر از غذاهای اصیل ایرانی در فضایی لوکس و دلنشین. کباب، قورمه سبزی، قیمه و...">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #faf6f0;
+            --bg-secondary: #f0ebe3;
+            --bg-card: #ffffff;
+            --bg-card-hover: #faf7f2;
+            --gold: #c9a25e;
+            --gold-light: #e0c28c;
+            --gold-dark: #b8860b;
+            --gold-gradient: linear-gradient(135deg, #c9a25e, #b8860b, #c9a25e);
+            --red: #8b1a1a;
+            --red-light: #a52a2a;
+            --red-dark: #5e0e0e;
+            --text-primary: #2c2c2c;
+            --text-secondary: #555;
+            --text-muted: #888;
+            --border-color: #ddd6cc;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-gold: 0 10px 40px rgba(201, 162, 94, 0.3);
+            --shadow-red: 0 10px 40px rgba(139, 26, 26, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --font-persian: 'Vazirmatn', sans-serif;
+            --font-english: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-persian);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        #preloader .loader-icon {
+            font-size: 48px;
+            animation: pulse 1.5s ease-in-out infinite;
+            color: var(--gold);
+        }
+        #preloader .loader-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+        #preloader .loader-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .pattern-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a25e' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        .navbar-brand .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--gold);
+            background: rgba(201, 162, 94, 0.1);
+            transition: var(--transition);
+        }
+        .navbar-brand:hover .brand-icon {
+            background: var(--gold);
+            color: white;
+            transform: rotate(360deg);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 162, 94, 0.5);
+        }
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+        .brand-text .fa-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            letter-spacing: 1px;
+        }
+        .brand-text .en-name {
+            font-family: var(--font-english);
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+        .nav-link {
+            display: block;
+            padding: 10px 18px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--gold-dark);
+            background: rgba(201, 162, 94, 0.15);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 30px;
+        }
+        .nav-cta {
+            background: var(--gold-gradient);
+            color: white !important;
+            font-weight: 700;
+            padding: 10px 22px !important;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(201, 162, 94, 0.4);
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 162, 94, 0.6);
+        }
+        .nav-cta::after {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--gold-dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--bg-primary);
+            z-index: 2;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            filter: saturate(0.8) contrast(1.1);
+            transition: transform 8s ease;
+        }
+        .hero:hover .hero-bg img {
+            transform: scale(1.05);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg,
+                    rgba(250, 246, 240, 0.8) 0%,
+                    rgba(250, 246, 240, 0.6) 40%,
+                    rgba(250, 246, 240, 0.9) 80%,
+                    var(--bg-primary) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 24px;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201, 162, 94, 0.2);
+            border: 1px solid rgba(201, 162, 94, 0.5);
+            color: var(--gold-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .hero-title {
+            font-size: clamp(36px, 7vw, 72px);
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .hero-title .highlight {
+            color: var(--gold-dark);
+            text-shadow: 0 0 20px rgba(201, 162, 94, 0.5);
+        }
+        .hero-subtitle-en {
+            font-family: var(--font-english);
+            font-size: clamp(16px, 2vw, 24px);
+            color: var(--red-dark);
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            text-transform: uppercase;
+        }
+        .hero-description {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 2;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            font-family: var(--font-persian);
+            letter-spacing: 0.5px;
+        }
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: white;
+            box-shadow: 0 8px 30px rgba(201, 162, 94, 0.5);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(201, 162, 94, 0.7);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--red-dark);
+            border: 2px solid var(--red);
+        }
+        .btn-outline:hover {
+            background: rgba(139, 26, 26, 0.1);
+            transform: translateY(-3px);
+            border-color: var(--red-light);
+            color: var(--red-light);
+            box-shadow: var(--shadow-red);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: var(--text-muted);
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: bounce 2s infinite;
+            letter-spacing: 2px;
+        }
+        .hero-scroll .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .section {
+            padding: 80px 24px;
+            position: relative;
+            z-index: 2;
+        }
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            position: relative;
+            padding: 0 20px;
+        }
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+        .section-label::before { right: -50px; }
+        .section-label::after { left: -50px; }
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+
+        .about-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .about-image-wrapper img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        .about-image-wrapper:hover img { transform: scale(1.03); }
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+        .about-image-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--gold);
+            border-radius: var(--border-radius-sm);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+        .about-image-badge .badge-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--gold-dark);
+            line-height: 1;
+        }
+        .about-image-badge .badge-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .about-content h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            margin-bottom: 16px;
+        }
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 2;
+            font-size: 15px;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .about-feature:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+        .about-feature .feature-icon {
+            font-size: 22px;
+            color: var(--gold-dark);
+            flex-shrink: 0;
+        }
+        .about-feature .feature-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Manager Quote */
+        .manager-quote {
+            margin-top: 48px;
+            padding: 32px 36px;
+            background: var(--bg-card);
+            border: 1px solid rgba(201, 162, 94, 0.4);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-gold);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .manager-quote::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(201, 162, 94, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        .quote-icon {
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.4;
+            margin-bottom: 12px;
+            font-family: var(--font-english);
+        }
+        .manager-quote-text {
+            font-size: 18px;
+            color: var(--text-primary);
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        .manager-info {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .manager-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+        .manager-name strong {
+            color: var(--red-dark);
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+        .manager-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .manager-contact {
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .manager-contact span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-section {
+            background: var(--bg-primary);
+        }
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .menu-tab {
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            transition: var(--transition);
+            font-family: var(--font-persian);
+            letter-spacing: 0.3px;
+        }
+        .menu-tab:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+            background: rgba(201, 162, 94, 0.1);
+        }
+        .menu-tab.active {
+            background: var(--gold-gradient);
+            color: white;
+            border-color: var(--gold);
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(201, 162, 94, 0.4);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            transition: var(--transition);
+        }
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.5s ease-out both;
+        }
+        .menu-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+        .menu-item-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .menu-item:hover .menu-item-image img { transform: scale(1.08); }
+        .menu-item-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+        .menu-item-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            background: var(--red-dark);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(139,26,26,0.5);
+        }
+        .menu-item-body {
+            padding: 20px;
+        }
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 12px;
+        }
+        .menu-item-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+        .menu-item-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--red-dark);
+            white-space: nowrap;
+            background: rgba(139,26,26,0.1);
+            padding: 4px 12px;
+            border-radius: 50px;
+            border: 1px solid rgba(139,26,26,0.3);
+        }
+        .menu-item-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .menu-item-footer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .menu-item-footer .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .menu-item.hidden { display: none; }
+
+        .gallery-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .gallery-item:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-gold);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-overlay span {
+            color: var(--gold-light);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .testimonials-section {
+            background: var(--bg-primary);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+        .testimonial-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold);
+        }
+        .testimonial-quote {
+            font-size: 42px;
+            color: var(--gold);
+            opacity: 0.5;
+            line-height: 1;
+            margin-bottom: 12px;
+            font-family: var(--font-english);
+        }
+        .testimonial-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .testimonial-info .author-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .testimonial-info .author-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .reservation-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .reservation-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(201,162,94,0.1), transparent 70%);
+            pointer-events: none;
+        }
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .reservation-info h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+        .reservation-info h3 .highlight { color: var(--gold-dark); }
+        .reservation-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 24px;
+        }
+        .reservation-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .reservation-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .reservation-contact-list .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(201,162,94,0.15);
+            border: 1px solid rgba(201,162,94,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dark);
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .reservation-form {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: var(--font-persian);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,162,94,0.2);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold-gradient);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-persian);
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(201,162,94,0.4);
+        }
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201,162,94,0.6);
+        }
+        .form-success {
+            display: none;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            color: #27ae60;
+            padding: 14px;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .form-success.show {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .footer {
+            background: var(--bg-primary);
+            padding: 48px 24px 24px;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        .footer-brand .brand-text .fa-name {
+            font-size: 22px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 2;
+            margin-top: 12px;
+            max-width: 300px;
+        }
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        .footer-social a:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+            background: rgba(201,162,94,0.1);
+            transform: translateY(-3px);
+        }
+        .footer h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-links a:hover {
+            color: var(--gold-dark);
+            transform: translateX(-4px);
+        }
+        .footer-links a::before {
+            content: '◂';
+            font-size: 10px;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .footer-contact-list .footer-icon {
+            color: var(--gold-dark);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .footer-bottom .credit {
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(201,162,94,0.5);
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .scroll-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(201,162,94,0.7);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: var(--border-radius-sm);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .lightbox.active img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid,
+            .reservation-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .about-image-wrapper img { height: 320px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .manager-quote { padding: 24px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 10px 0; }
+            .navbar.scrolled { padding: 8px 0; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--bg-primary);
+                flex-direction: column;
+                padding: 80px 24px 24px;
+                gap: 4px;
+                transition: var(--transition);
+                box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+                border-left: 1px solid var(--border-color);
+                align-items: flex-start;
+                overflow-y: auto;
+            }
+            .nav-menu.open { right: 0; }
+            .nav-link { width: 100%; padding: 12px 16px; font-size: 16px; }
+            .nav-link::after { display: none; }
+            .hamburger { display: flex; }
+            .hero { min-height: 90vh; }
+            .hero-title { font-size: clamp(28px, 8vw, 44px); }
+            .hero-description { font-size: 14px; line-height: 1.8; }
+            .section { padding: 56px 16px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .reservation-form { padding: 20px; }
+            .about-features { grid-template-columns: 1fr; }
+            .scroll-top { bottom: 16px; left: 16px; width: 42px; height: 42px; font-size: 16px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+            .manager-quote-text { font-size: 16px; }
+            .manager-contact { flex-direction: column; gap: 6px; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .menu-tabs { gap: 6px; }
+            .menu-tab { padding: 8px 14px; font-size: 12px; }
+            .section-title { font-size: 24px; }
+            .hero-badge { font-size: 11px; padding: 6px 14px; }
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-icon">🍽️</div>
+        <div class="loader-text">شب ناب</div>
+        <div class="loader-sub">در حال آماده‌سازی...</div>
+    </div>
+
+    <!-- Pattern Overlay -->
+    <div class="pattern-overlay"></div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">
+                <div class="brand-icon">🍽️</div>
+                <div class="brand-text">
+                    <span class="fa-name">شب ناب</span>
+                    <span class="en-name">Shab-e Nab</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">خانه</a></li>
+                <li><a href="#about" class="nav-link">درباره ما</a></li>
+                <li><a href="#menu" class="nav-link">منوی غذا</a></li>
+                <li><a href="#gallery" class="nav-link">گالری</a></li>
+                <li><a href="#testimonials" class="nav-link">نظرات</a></li>
+                <li><a href="#reservation" class="nav-link nav-cta">رزرو میز</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80" alt="فضای داخلی رستوران شب ناب" loading="eager">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ رستوران اصیل ایرانی ✦</div>
+            <h1 class="hero-title">
+                تجربه‌ای <span class="highlight">ناب</span> از<br>طعم اصیل ایرانی
+            </h1>
+            <p class="hero-subtitle-en">SHAB-E NAB RESTAURANT</p>
+            <p class="hero-description">
+                در رستوران شب ناب، هر وعده غذایی سفری است به قلب ایران؛
+                از عطر کباب‌های زغالی تا طعم بی‌نظیر خورشت‌های سنتی.
+                با ما مهمان سفره‌ای اصیل و خاطره‌انگیز باشید.
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">🍽️ مشاهده منو</a>
+                <a href="#reservation" class="btn btn-outline">📅 رزرو میز</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>اسکرول کنید</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">درباره ما</span>
+                <h2 class="section-title">قصه‌ی شب ناب</h2>
+                <p class="section-subtitle">از دلِ سنت‌های دیرینه، طعمی نو خلق کرده‌ایم</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="فضای رستوران شب ناب" loading="lazy">
+                    <div class="about-image-badge">
+                        <span class="badge-number">۲۵+</span>
+                        <span class="badge-text">سال تجربه در<br>هنر آشپزی ایرانی</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h3>جایی که عطر غذا، خاطره می‌سازد</h3>
+                    <p>
+                        رستوران شب ناب با الهام از شکوه و اصالت آشپزی ایرانی، در قلب شهر میزبان شماست.
+                        ما با استفاده از تازه‌ترین مواد اولیه، دستورهای اصیل مادربزرگ‌ها و ترکیبی از هنر و عشق،
+                        تجربه‌ای فراموش‌نشدنی را برای شما رقم می‌زنیم.
+                    </p>
+                    <p>
+                        از کباب‌های زغالی که بر روی آتش ذغال واقعی پخته می‌شوند تا خورشت‌های رنگارنگ و
+                        عطر برنج زعفرانی، هر بشقاب در شب ناب روایتگر یک داستان است.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="feature-icon">🔥</span>
+                            <span class="feature-text">پخت با ذغال طبیعی</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">🌿</span>
+                            <span class="feature-text">مواد اولیه ارگانیک</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">👨‍🍳</span>
+                            <span class="feature-text">سرآشپزهای مجرب</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">🏛️</span>
+                            <span class="feature-text">فضای سنتی و دلنشین</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Quote Section -->
+            <div class="manager-quote">
+                <div class="quote-icon">❝</div>
+                <p class="manager-quote-text">
+                    «سعید، با سال‌ها تجربه و عشق به هنر آشپزی، نام شب ناب را به نمادی از اصالت، کیفیت و شکوه تبدیل کرده است. افتخار ماست که تحت مدیریت او، هر مهمان طعمی از بهشت را تجربه می‌کند.»
+                </p>
+                <div class="manager-info">
+                    <span class="manager-name">با مدیریت <strong>سعید</strong></span>
+                    <span class="manager-role">بنیان‌گذار و مدیر رستوران شب ناب</span>
+                    <div class="manager-contact">
+                        <span>📞 09358652559</span>
+                        <span>✉️ info@shabnabrestaurant.com</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu-section" id="menu">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">منوی غذا</span>
+                <h2 class="section-title">طعم‌های اصیل ایرانی</h2>
+                <p class="section-subtitle">از کباب‌های آبدار تا خورشت‌های رنگین؛ سفره‌ای پر از عطر و طعم</p>
+            </div>
+
+            <div class="menu-tabs" id="menuTabs">
+                <button class="menu-tab active" data-category="all">همه غذاها</button>
+                <button class="menu-tab" data-category="kebab">کباب‌ها</button>
+                <button class="menu-tab" data-category="stew">خورشت‌های سنتی</button>
+                <button class="menu-tab" data-category="rice">غذاهای برنجی</button>
+                <button class="menu-tab" data-category="appetizer">پیش‌غذا و همراه</button>
+                <button class="menu-tab" data-category="dessert">دسر و نوشیدنی</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Kebab Items -->
+                <div class="menu-item" data-category="kebab">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="چلو کباب کوبیده" loading="lazy">
+                        <span class="menu-item-badge">محبوب‌ترین</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">چلو کباب کوبیده</span>
+                            <span class="menu-item-price">۱,۱۵۲,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">دو سیخ کباب کوبیده آبدار از گوشت گوسفندی تازه، همراه با برنج زعفرانی، گوجه کبابی و کره</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> گوشت گوسفندی تازه
+                            <span class="dot"></span> ذغال طبیعی
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="kebab">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="چلو کباب برگ" loading="lazy">
+                        <span class="menu-item-badge">ویژه</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">چلو کباب برگ</span>
+                            <span class="menu-item-price">۱,۵۶۰,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">کباب برگ لطیف و مجلسی از راسته گوسفندی، همراه با برنج زعفرانی و دورچین کامل</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> راسته گوسفندی
+                            <span class="dot"></span> زعفران درجه یک
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="kebab">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80" alt="جوجه کباب" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">جوجه کباب زعفرانی</span>
+                            <span class="menu-item-price">۱,۰۰۸,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">تکه‌های مرغ مزه‌دار شده با زعفران و آبلیمو، کباب شده بر روی ذغال، همراه با برنج زعفرانی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> مرغ تازه
+                            <span class="dot"></span> زعفران اصل
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="kebab">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="کباب شیشلیک" loading="lazy">
+                        <span class="menu-item-badge">مجلسی</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">شیشلیک مخصوص</span>
+                            <span class="menu-item-price">۲,۰۴۰,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">دنده گوسفندی کباب شده با طعم بی‌نظیر، مزه‌دار شده با ادویه مخصوص، همراه با برنج زعفرانی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> دنده گوسفندی
+                            <span class="dot"></span> ادویه مخصوص
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stew Items -->
+                <div class="menu-item" data-category="stew">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="خورشت قورمه سبزی" loading="lazy">
+                        <span class="menu-item-badge">اصیل ایرانی</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">خورشت قورمه سبزی</span>
+                            <span class="menu-item-price">۹۱۲,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">خورش قورمه سبزی با سبزی تازه سرخ‌شده، لوبیا قرمز و گوشت گوسفندی، همراه با برنج زعفرانی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> سبزی تازه
+                            <span class="dot"></span> گوشت گوسفندی
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="stew">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="خورشت قیمه" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">خورشت قیمه</span>
+                            <span class="menu-item-price">۸۴۰,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">خورش قیمه با لپه، گوشت گوسفندی، خلال بادام و لیمو عمانی، همراه با برنج زعفرانی و سیب‌زمینی سرخ‌شده</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> لیمو عمانی
+                            <span class="dot"></span> خلال بادام
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="stew">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="خورشت فسنجان" loading="lazy">
+                        <span class="menu-item-badge">ویژه</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">خورشت فسنجان</span>
+                            <span class="menu-item-price">۱,۰۰۸,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">خورش فسنجان با گردوی تازه، رب انار و گوشت مرغ یا گوشت قرمز، همراه با برنج زعفرانی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> گردوی تازه
+                            <span class="dot"></span> رب انار طبیعی
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="stew">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="خورشت بادمجان" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">خورشت بادمجان</span>
+                            <span class="menu-item-price">۸۶۴,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">خورش بادمجان با گوشت گوسفندی، گوجه‌فرنگی و بادمجان سرخ‌شده، همراه با برنج زعفرانی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> بادمجان تازه
+                            <span class="dot"></span> گوشت گوسفندی
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rice Items -->
+                <div class="menu-item" data-category="rice">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt="زرشک پلو با مرغ" loading="lazy">
+                        <span class="menu-item-badge">محبوب</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">زرشک پلو با مرغ</span>
+                            <span class="menu-item-price">۸۱۶,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">برنج زعفرانی با زرشک تازه و خلال پسته، همراه با مرغ مجلسی و زعفران</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> زرشک تازه
+                            <span class="dot"></span> زعفران درجه یک
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="rice">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1590593162201-f67611a18b87?w=600&q=80" alt="ته‌چین مرغ" loading="lazy">
+                        <span class="menu-item-badge">خاص</span>
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">ته‌چین مرغ</span>
+                            <span class="menu-item-price">۸۸۸,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">ته‌چین طلایی با ماست، زعفران و زرده تخم‌مرغ، لایه‌های مرغ و خلال بادام</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> ماست پرچرب
+                            <span class="dot"></span> زعفران اصل
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="rice">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80" alt="باقالی پلو با ماهیچه" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">باقالی پلو با ماهیچه</span>
+                            <span class="menu-item-price">۱,۰۸۰,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">برنج زعفرانی با باقالی تازه و شوید، همراه با ماهیچه گوسفندی پخته‌شده به آرامی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> باقالی تازه
+                            <span class="dot"></span> ماهیچه گوسفندی
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appetizer Items -->
+                <div class="menu-item" data-category="appetizer">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=600&q=80" alt="میرزا قاسمی" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">میرزا قاسمی</span>
+                            <span class="menu-item-price">۴۳۲,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">بادمجان کبابی با سیر، گوجه‌فرنگی و تخم‌مرغ، سرو شده با نان تازه</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> بادمجان کبابی
+                            <span class="dot"></span> سیر تازه
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="appetizer">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80" alt="کشک بادمجان" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">کشک بادمجان</span>
+                            <span class="menu-item-price">۳۸۴,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">بادمجان سرخ‌شده با کشک، پیاز داغ، نعناع داغ و گردو، سرو شده با نان</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> کشک محلی
+                            <span class="dot"></span> گردوی تازه
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="appetizer">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80" alt="آش رشته" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">آش رشته</span>
+                            <span class="menu-item-price">۵۲۸,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">آش رشته سنتی با حبوبات، سبزی تازه، رشته و کشک، تزئین شده با پیاز داغ و نعناع داغ</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> حبوبات تازه
+                            <span class="dot"></span> کشک محلی
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert Items -->
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="دسر زعفرانی" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">شله زرد زعفرانی</span>
+                            <span class="menu-item-price">۲۱۶,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">دسر سنتی ایرانی با زعفران، برنج، شکر، گلاب و خلال بادام، تزئین شده با دارچین</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> زعفران اصل
+                            <span class="dot"></span> گلاب طبیعی
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80" alt="نوشیدنی" loading="lazy">
+                    </div>
+                    <div class="menu-item-body">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">دوغ سنتی و نوشیدنی</span>
+                            <span class="menu-item-price">۱۴۴,۰۰۰</span>
+                        </div>
+                        <p class="menu-item-description">دوغ محلی گازدار، شربت زعفران، شربت سکنجبین و انواع نوشیدنی‌های سنتی</p>
+                        <div class="menu-item-footer">
+                            <span class="dot"></span> دوغ محلی
+                            <span class="dot"></span> شربت سنتی
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">گالری</span>
+                <h2 class="section-title">لحظه‌هایی از شب ناب</h2>
+                <p class="section-subtitle">نگاهی به فضای رستوران و غذاهای ما</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="فضای داخلی رستوران" loading="lazy">
+                    <div class="gallery-item-overlay"><span>فضای داخلی رستوران</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="کباب زغالی" loading="lazy">
+                    <div class="gallery-item-overlay"><span>کباب زغالی مخصوص</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="میز شام" loading="lazy">
+                    <div class="gallery-item-overlay"><span>میز شام مجلسی</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1590593162201-f67611a18b87?w=600&q=80" alt="سفره ایرانی" loading="lazy">
+                    <div class="gallery-item-overlay"><span>سفره رنگین ایرانی</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="کباب برگ" loading="lazy">
+                    <div class="gallery-item-overlay"><span>کباب برگ ویژه</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt="برنج زعفرانی" loading="lazy">
+                    <div class="gallery-item-overlay"><span>برنج زعفرانی</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="سینی غذا" loading="lazy">
+                    <div class="gallery-item-overlay"><span>سینی مجلسی</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=600&q=80" alt="ادویه‌جات" loading="lazy">
+                    <div class="gallery-item-overlay"><span>ادویه‌های مخصوص</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">نظرات مشتریان</span>
+                <h2 class="section-title">مهمانان ما چه می‌گویند؟</h2>
+                <p class="section-subtitle">افتخار ما، رضایت شماست</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        بهترین رستوران ایرانی که تا حالا رفته‌ام! کباب‌هاش واقعاً بی‌نظیره و فضای رستوران
+                        خیلی دلنشین و شیکه. قورمه سبزی‌شون هم فوق‌العاده بود. حتماً دوباره می‌ام!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">س</div>
+                        <div class="testimonial-info">
+                            <span class="author-name">سارا محمدی</span>
+                            <span class="author-role">مهمان دائمی</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        برای یک مهمانی کاری رزرو کردم و از همه لحاظ عالی بود. غذاها خوش‌طعم و باکیفیت،
+                        سرویس‌دهی حرفه‌ای و محیط شیک و آرام. قیمه‌شون واقعاً طعم خونه رو می‌ده!
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">م</div>
+                        <div class="testimonial-info">
+                            <span class="author-name">محمد رضایی</span>
+                            <span class="author-role">مدیر شرکت</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        هر وقت هوس غذای اصیل ایرانی می‌کنم، شب ناب اولین انتخابه. فسنجونشون
+                        حرف نداره و دسر شله زردشون عالیه. برخورد پرسنل هم خیلی گرم و صمیمیه.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ن</div>
+                        <div class="testimonial-info">
+                            <span class="author-name">نگار احمدی</span>
+                            <span class="author-role">هنرمند</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="section reservation-section" id="reservation">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">رزرو میز</span>
+                <h2 class="section-title">میز خود را رزرو کنید</h2>
+                <p class="section-subtitle">منتظر حضور گرم شما هستیم</p>
+            </div>
+            <div class="reservation-grid">
+                <div class="reservation-info">
+                    <h3>تجربه‌ای <span class="highlight">فراموش‌نشدنی</span> در انتظار شماست</h3>
+                    <p>
+                        برای رزرو میز در رستوران شب ناب، کافیست فرم کنار را پر کنید.
+                        تیم ما در اسرع وقت با شما تماس خواهد گرفت تا رزرو شما را تأیید کند.
+                        همچنین می‌توانید از طریق تماس تلفنی یا پیام‌رسان‌ها اقدام کنید.
+                    </p>
+                    <ul class="reservation-contact-list">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            تهران، خیابان ولیعصر، کوچه شب ناب، پلاک ۱۰
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            09358652559
+                        </li>
+                        <li>
+                            <span class="contact-icon">🕐</span>
+                            همه‌روزه از ۱۲ ظهر تا ۱۲ شب
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            info@shabnabrestaurant.com
+                        </li>
+                    </ul>
+                </div>
+                <form class="reservation-form" id="reservationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">نام و نام خانوادگی *</label>
+                            <input type="text" id="name" name="name" placeholder="مثلاً: علی احمدی" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">شماره تماس *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">تاریخ رزرو *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">ساعت *</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">تعداد مهمانان *</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">انتخاب کنید...</option>
+                            <option value="1">۱ نفر</option>
+                            <option value="2">۲ نفر</option>
+                            <option value="3">۳ نفر</option>
+                            <option value="4">۴ نفر</option>
+                            <option value="5">۵ نفر</option>
+                            <option value="6">۶ نفر</option>
+                            <option value="7">۷ نفر</option>
+                            <option value="8">۸ نفر</option>
+                            <option value="9+">بیش از ۸ نفر</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">توضیحات (اختیاری)</label>
+                        <textarea id="message" name="message" placeholder="درخواست خاص، آلرژی غذایی، مناسبت ویژه و..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">📅 ثبت رزرو</button>
+                    <div class="form-success" id="formSuccess">
+                        ✅ رزرو شما با موفقیت ثبت شد! به‌زودی با شما تماس خواهیم گرفت.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="navbar-brand">
+                        <div class="brand-icon">🍽️</div>
+                        <div class="brand-text">
+                            <span class="fa-name">شب ناب</span>
+                            <span class="en-name">Shab-e Nab</span>
+                        </div>
+                    </div>
+                    <p>
+                        رستوران شب ناب، تجربه‌ای ناب از طعم‌های اصیل ایرانی.
+                        از سال ۱۳۷۸ با عشق و افتخار میزبان شما هستیم.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="اینستاگرام">📷</a>
+                        <a href="#" aria-label="تلگرام">✈️</a>
+                        <a href="#" aria-label="واتساپ">💬</a>
+                        <a href="#" aria-label="توییتر">🐦</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>دسترسی سریع</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">خانه</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#menu">منوی غذا</a></li>
+                        <li><a href="#gallery">گالری</a></li>
+                        <li><a href="#reservation">رزرو میز</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>غذاهای محبوب</h4>
+                    <ul class="footer-links">
+                        <li><a href="#menu">چلو کباب کوبیده</a></li>
+                        <li><a href="#menu">خورشت قورمه سبزی</a></li>
+                        <li><a href="#menu">خورشت قیمه</a></li>
+                        <li><a href="#menu">زرشک پلو با مرغ</a></li>
+                        <li><a href="#menu">جوجه کباب</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>اطلاعات تماس</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <span class="footer-icon">📍</span>
+                            تهران، خیابان ولیعصر، کوچه شب ناب، پلاک ۱۰
+                        </li>
+                        <li>
+                            <span class="footer-icon">📞</span>
+                            09358652559
+                        </li>
+                        <li>
+                            <span class="footer-icon">✉️</span>
+                            info@shabnabrestaurant.com
+                        </li>
+                        <li>
+                            <span class="footer-icon">🕐</span>
+                            همه‌روزه: ۱۲ ظهر تا ۱۲ شب
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ۱۴۰۳ تمامی حقوق متعلق به <span class="credit">رستوران شب ناب</span> است.</p>
+                <p>طراحی شده با ❤️ برای عاشقان غذاهای ایرانی</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="بازگشت به بالا">↑</button>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">✕</span>
+        <img src="" alt="تصویر گالری" id="lightboxImage">
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 800);
+        });
+
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+            updateActiveNav();
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        menuOverlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('open');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('open');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                menuTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const category = tab.getAttribute('data-category');
+                menuItems.forEach(item => {
+                    item.classList.remove('hidden');
+                    if (category === 'all') {
+                        item.style.display = '';
+                        item.style.animation = 'fadeInUp 0.5s ease-out both';
+                        return;
+                    }
+                    const itemCategory = item.getAttribute('data-category');
+                    if (itemCategory === category) {
+                        item.style.display = '';
+                        item.style.animation = 'fadeInUp 0.5s ease-out both';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        let currentGalleryIndex = 0;
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImage.src = img.src;
+                lightboxImage.alt = img.alt;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                currentGalleryIndex = index;
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'ArrowRight') {
+                    currentGalleryIndex = (currentGalleryIndex - 1 + galleryItems.length) % galleryItems.length;
+                    const img = galleryItems[currentGalleryIndex].querySelector('img');
+                    lightboxImage.src = img.src;
+                    lightboxImage.alt = img.alt;
+                } else if (e.key === 'ArrowLeft') {
+                    currentGalleryIndex = (currentGalleryIndex + 1) % galleryItems.length;
+                    const img = galleryItems[currentGalleryIndex].querySelector('img');
+                    lightboxImage.src = img.src;
+                    lightboxImage.alt = img.alt;
+                }
+            }
+        });
+
+        const reservationForm = document.getElementById('reservationForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+
+            if (!name || !phone || !date || !time || !guests) {
+                alert('لطفاً تمام فیلدهای الزامی را پر کنید.');
+                return;
+            }
+
+            formSuccess.classList.add('show');
+            reservationForm.reset();
+            setTimeout(() => {
+                formSuccess.classList.remove('show');
+            }, 5000);
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        menuItems.forEach(item => {
+            item.style.animationPlayState = 'paused';
+            observer.observe(item);
+        });
+
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.setAttribute('value', today);
+
+        console.log('🌟 رستوران شب ناب - به وب‌سایت ما خوش آمدید!');
+        console.log('🍽️ تجربه‌ای ناب از طعم اصیل ایرانی');
+    </script>
+</body>
+</html>
